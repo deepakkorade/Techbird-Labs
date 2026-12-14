@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" fill="none">
+  <rect width="800" height="520" rx="16" fill="#F5EEE4"/>
+  <!-- Left Cover Page -->
+  <rect x="44" y="40" width="330" height="440" rx="12" fill="#0F374D"/>
+  <rect x="44" y="40" width="330" height="12" rx="6" fill="#E8590C"/>
+  <rect x="74" y="84" width="120" height="24" rx="12" fill="#FF8A4C"/>
+  <text x="90" y="100" fill="#14213D" font-family="system-ui, sans-serif" font-size="11" font-weight="800">COMPANY PROFILE</text>
+  <text x="74" y="168" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="28" font-weight="800">Engineering</text>
+  <text x="74" y="204" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="28" font-weight="800">Excellence</text>
+  <text x="74" y="242" fill="#E6D6C0" font-family="system-ui, sans-serif" font-size="13">Sample B2B Manufacturing Profile</text>
+  <rect x="74" y="290" width="270" height="110" rx="10" fill="#164A66"/>
+  <text x="94" y="324" fill="#FF8A4C" font-family="system-ui, sans-serif" font-size="12" font-weight="700">CORE CAPABILITIES</text>
+  <text x="94" y="348" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="12">• Precision CNC &amp; Sheet Metal</text>
+  <text x="94" y="370" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="12">• ISO Quality Assurance • MIDC Pune</text>
+  <text x="74" y="446" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="11">Designed by Techbird Labs (Placeholder)</text>
+
+  <!-- Right Inside Spread -->
+  <rect x="406" y="40" width="350" height="440" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <text x="434" y="86" fill="#0F374D" font-family="system-ui, sans-serif" font-size="18" font-weight="800">02 / Infrastructure &amp; Machinery</text>
+  <rect x="434" y="104" width="60" height="4" rx="2" fill="#E8590C"/>
+  <rect x="434" y="130" width="140" height="90" rx="8" fill="#E6D6C0"/>
+  <text x="450" y="166" fill="#0F374D" font-family="system-ui, sans-serif" font-size="12" font-weight="700">Shop Floor Grid</text>
+  <text x="450" y="186" fill="#14213D" font-family="system-ui, sans-serif" font-size="11">Machine Specs Table</text>
+  <rect x="588" y="130" width="140" height="90" rx="8" fill="#0F374D"/>
+  <text x="604" y="166" fill="#FF8A4C" font-family="system-ui, sans-serif" font-size="12" font-weight="700">Client Sectors</text>
+  <text x="604" y="186" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="11">Auto • Infra • Packaging</text>
+
+  <rect x="434" y="242" width="294" height="140" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <text x="454" y="274" fill="#0F374D" font-family="system-ui, sans-serif" font-size="13" font-weight="700">Print + WhatsApp PDF Ready</text>
+  <text x="454" y="300" fill="#475569" font-family="system-ui, sans-serif" font-size="12">Clean layout built for vendor registration,</text>
+  <text x="454" y="320" fill="#475569" font-family="system-ui, sans-serif" font-size="12">industrial expos, and direct WhatsApp sharing.</text>
+  <rect x="454" y="338" width="120" height="28" rx="6" fill="#E8590C"/>
+  <text x="470" y="356" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="11" font-weight="700">Custom Branded</text>
+  <text x="434" y="446" fill="#475569" font-family="system-ui, sans-serif" font-size="11">12–24 Page Layout • High-Contrast Typography</text>
+</svg>

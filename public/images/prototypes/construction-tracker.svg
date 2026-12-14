@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <rect width="800" height="500" rx="16" fill="#F8FAFC"/>
+  <rect width="800" height="56" rx="16" fill="#0F374D"/>
+  <rect y="40" width="800" height="16" fill="#0F374D"/>
+  <circle cx="32" cy="28" r="7" fill="#FF8A4C"/>
+  <circle cx="56" cy="28" r="7" fill="#E6D6C0"/>
+  <circle cx="80" cy="28" r="7" fill="#94A3B8"/>
+  <text x="115" y="33" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="14" font-weight="700">PROTOTYPE: Construction Site, Material &amp; Labour Tracker</text>
+  <rect x="650" y="16" width="126" height="24" rx="12" fill="#E8590C"/>
+  <text x="668" y="32" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="11" font-weight="700">SAMPLE SCREEN</text>
+
+  <rect x="24" y="78" width="752" height="110" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <text x="44" y="106" fill="#0F374D" font-family="system-ui, sans-serif" font-size="14" font-weight="700">Active Sites Overview (Wakad • Baner • Moshi)</text>
+  <rect x="44" y="124" width="220" height="46" rx="8" fill="#F5EEE4"/>
+  <text x="58" y="145" fill="#0F374D" font-family="system-ui, sans-serif" font-size="12" font-weight="700">Site A: Residential RCC</text>
+  <text x="58" y="162" fill="#475569" font-family="system-ui, sans-serif" font-size="11">Slab 3 • 28 Labourers today</text>
+  <rect x="284" y="124" width="220" height="46" rx="8" fill="#F5EEE4"/>
+  <text x="298" y="145" fill="#0F374D" font-family="system-ui, sans-serif" font-size="12" font-weight="700">Site B: Commercial Shed</text>
+  <text x="298" y="162" fill="#475569" font-family="system-ui, sans-serif" font-size="11">Finishing • Stock OK</text>
+  <rect x="524" y="124" width="232" height="46" rx="8" fill="#0F374D"/>
+  <text x="540" y="145" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="12" font-weight="700">Weekly Payout Summary</text>
+  <text x="540" y="162" fill="#FF8A4C" font-family="system-ui, sans-serif" font-size="11">Muster verified • Ready to pay</text>
+
+  <rect x="24" y="208" width="368" height="266" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <text x="44" y="238" fill="#0F374D" font-family="system-ui, sans-serif" font-size="15" font-weight="700">Site Material Stock Log</text>
+  <rect x="44" y="258" width="328" height="48" rx="8" fill="#F8FAFC"/>
+  <text x="60" y="280" fill="#14213D" font-family="system-ui, sans-serif" font-size="12" font-weight="700">OPC 53 Cement Bags</text>
+  <text x="60" y="297" fill="#475569" font-family="system-ui, sans-serif" font-size="11">Inward: 200 • Used: 145 • Balance: 55</text>
+  <rect x="44" y="318" width="328" height="48" rx="8" fill="#F8FAFC"/>
+  <text x="60" y="340" fill="#14213D" font-family="system-ui, sans-serif" font-size="12" font-weight="700">TMT Steel 12mm / 16mm</text>
+  <text x="60" y="357" fill="#475569" font-family="system-ui, sans-serif" font-size="11">Balance: 4.2 Tons • Reorder Alert: Off</text>
+  <rect x="44" y="378" width="328" height="48" rx="8" fill="#FFF7ED"/>
+  <text x="60" y="400" fill="#E8590C" font-family="system-ui, sans-serif" font-size="12" font-weight="700">River Sand / Crush Sand</text>
+  <text x="60" y="417" fill="#9A3412" font-family="system-ui, sans-serif" font-size="11">Low stock at Site A — 1 Brass left</text>
+
+  <rect x="410" y="208" width="366" height="266" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <text x="430" y="238" fill="#0F374D" font-family="system-ui, sans-serif" font-size="15" font-weight="700">Labour Attendance &amp; Kharchi</text>
+  <rect x="430" y="258" width="326" height="40" rx="8" fill="#F1F5F9"/>
+  <text x="444" y="282" fill="#0F374D" font-family="system-ui, sans-serif" font-size="12" font-weight="700">Mason (10) • Helper (14) • Bar Bender (4)</text>
+  <rect x="430" y="312" width="326" height="46" rx="8" fill="#E6D6C0"/>
+  <text x="446" y="340" fill="#14213D" font-family="system-ui, sans-serif" font-size="12" font-weight="600">Contractor Advance Deducted Automatically</text>
+  <rect x="430" y="372" width="326" height="80" rx="8" fill="#0F374D"/>
+  <text x="448" y="402" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="13" font-weight="700">BOQ Quotations &amp; RA Billing</text>
+  <text x="448" y="426" fill="#E6D6C0" font-family="system-ui, sans-serif" font-size="11">Site expenses vs client billing tracked live</text>
+</svg>

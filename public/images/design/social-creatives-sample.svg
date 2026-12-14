@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" fill="none">
+  <rect width="800" height="520" rx="16" fill="#0F374D"/>
+  <rect x="36" y="36" width="224" height="224" rx="14" fill="#FFFFFF"/>
+  <rect x="52" y="52" width="192" height="110" rx="10" fill="#E8590C"/>
+  <text x="68" y="102" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="18" font-weight="800">LOCAL OFFER</text>
+  <text x="68" y="128" fill="#FFF7ED" font-family="system-ui, sans-serif" font-size="12">Instagram 1080×1080</text>
+  <text x="52" y="196" fill="#0F374D" font-family="system-ui, sans-serif" font-size="14" font-weight="700">Service Spotlight Post</text>
+  <text x="52" y="220" fill="#475569" font-family="system-ui, sans-serif" font-size="12">Clear CTA + Brand Tag</text>
+
+  <rect x="288" y="36" width="224" height="224" rx="14" fill="#E6D6C0"/>
+  <text x="310" y="80" fill="#0F374D" font-family="system-ui, sans-serif" font-size="12" font-weight="700">FESTIVAL / MARATHI</text>
+  <text x="310" y="120" fill="#14213D" font-family="system-ui, sans-serif" font-size="22" font-weight="800">गुढीपाडवा / दिवाळी</text>
+  <text x="310" y="150" fill="#14213D" font-family="system-ui, sans-serif" font-size="15" font-weight="700">Local Greeting Kit</text>
+  <rect x="310" y="188" width="180" height="42" rx="8" fill="#0F374D"/>
+  <text x="330" y="214" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="12" font-weight="700">Consistent Logo Footer</text>
+
+  <rect x="540" y="36" width="224" height="224" rx="14" fill="#164A66"/>
+  <text x="562" y="80" fill="#FF8A4C" font-family="system-ui, sans-serif" font-size="12" font-weight="700">META AD CREATIVE</text>
+  <text x="562" y="124" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="20" font-weight="800">Problem → Solution</text>
+  <text x="562" y="152" fill="#E6D6C0" font-family="system-ui, sans-serif" font-size="13">High-Contrast Hook</text>
+  <rect x="562" y="188" width="180" height="42" rx="8" fill="#E8590C"/>
+  <text x="594" y="214" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="12" font-weight="700">Book Free Demo →</text>
+
+  <rect x="36" y="284" width="728" height="200" rx="14" fill="#FFFFFF"/>
+  <text x="64" y="330" fill="#0F374D" font-family="system-ui, sans-serif" font-size="20" font-weight="800">Monthly Social Media &amp; Presentation Creative System</text>
+  <text x="64" y="364" fill="#475569" font-family="system-ui, sans-serif" font-size="14">• Carousel posts, Reels cover thumbnails, hiring posts, and corporate pitch decks</text>
+  <text x="64" y="394" fill="#475569" font-family="system-ui, sans-serif" font-size="14">• Bilingual English &amp; Marathi creatives tailored for Pune &amp; PCMC audiences</text>
+  <text x="64" y="424" fill="#E8590C" font-family="system-ui, sans-serif" font-size="14" font-weight="700">• Ready for Instagram, Facebook, LinkedIn, Google Business &amp; WhatsApp Status</text>
+</svg>

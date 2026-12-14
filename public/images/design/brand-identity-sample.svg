@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" fill="none">
+  <rect width="800" height="520" rx="16" fill="#FFFFFF"/>
+  <rect x="30" y="30" width="350" height="220" rx="14" fill="#0F374D"/>
+  <circle cx="110" cy="140" r="44" fill="#E8590C"/>
+  <path d="M96 140L110 120L124 140L110 160Z" fill="#FFFFFF"/>
+  <text x="172" y="136" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="22" font-weight="800">BRAND MARK</text>
+  <text x="172" y="160" fill="#E6D6C0" font-family="system-ui, sans-serif" font-size="12">Primary Vector Logo Concept</text>
+
+  <!-- Palette -->
+  <rect x="404" y="30" width="366" height="220" rx="14" fill="#F5EEE4"/>
+  <text x="430" y="68" fill="#0F374D" font-family="system-ui, sans-serif" font-size="16" font-weight="800">Colour &amp; Typography System</text>
+  <rect x="430" y="92" width="70" height="70" rx="10" fill="#0F374D"/>
+  <text x="434" y="180" fill="#14213D" font-family="system-ui, sans-serif" font-size="11" font-weight="700">#0F374D</text>
+  <rect x="514" y="92" width="70" height="70" rx="10" fill="#E8590C"/>
+  <text x="518" y="180" fill="#14213D" font-family="system-ui, sans-serif" font-size="11" font-weight="700">#E8590C</text>
+  <rect x="598" y="92" width="70" height="70" rx="10" fill="#FF8A4C"/>
+  <text x="602" y="180" fill="#14213D" font-family="system-ui, sans-serif" font-size="11" font-weight="700">#FF8A4C</text>
+  <rect x="682" y="92" width="64" height="70" rx="10" fill="#E6D6C0" stroke="#CBD5E1"/>
+  <text x="684" y="180" fill="#14213D" font-family="system-ui, sans-serif" font-size="11" font-weight="700">#E6D6C0</text>
+  <text x="430" y="216" fill="#475569" font-family="system-ui, sans-serif" font-size="12">Headings: Space Grotesk • Body: Inter</text>
+
+  <!-- Visiting Card Mockup -->
+  <rect x="30" y="274" width="360" height="216" rx="14" fill="#14213D"/>
+  <text x="60" y="320" fill="#FF8A4C" font-family="system-ui, sans-serif" font-size="12" font-weight="700">VISITING CARD (FRONT)</text>
+  <text x="60" y="364" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="22" font-weight="800">[Your Business Name]</text>
+  <text x="60" y="392" fill="#E6D6C0" font-family="system-ui, sans-serif" font-size="13">Owner / Director • Pune &amp; PCMC</text>
+  <rect x="60" y="424" width="170" height="32" rx="6" fill="#E8590C"/>
+  <text x="74" y="445" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="12" font-weight="700">+91-XXXXXXXXXX</text>
+
+  <rect x="410" y="274" width="360" height="216" rx="14" fill="#F8FAFC" stroke="#CBD5E1"/>
+  <text x="440" y="320" fill="#0F374D" font-family="system-ui, sans-serif" font-size="12" font-weight="700">VISITING CARD (BACK + QR)</text>
+  <rect x="440" y="346" width="96" height="96" rx="8" fill="#0F374D"/>
+  <rect x="454" y="360" width="26" height="26" fill="#FFFFFF"/>
+  <rect x="496" y="360" width="26" height="26" fill="#FFFFFF"/>
+  <rect x="454" y="402" width="26" height="26" fill="#FFFFFF"/>
+  <rect x="496" y="402" width="26" height="26" fill="#FF8A4C"/>
+  <text x="556" y="382" fill="#14213D" font-family="system-ui, sans-serif" font-size="14" font-weight="700">Scan to WhatsApp</text>
+  <text x="556" y="406" fill="#475569" font-family="system-ui, sans-serif" font-size="12">Save contact &amp; open location</text>
+  <text x="556" y="430" fill="#E8590C" font-family="system-ui, sans-serif" font-size="12" font-weight="700">Print-Ready 300 DPI</text>
+</svg>

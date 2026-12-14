@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <rect width="800" height="500" rx="16" fill="#F8FAFC"/>
+  <rect width="800" height="56" rx="16" fill="#0F374D"/>
+  <rect y="40" width="800" height="16" fill="#0F374D"/>
+  <circle cx="32" cy="28" r="7" fill="#FF8A4C"/>
+  <circle cx="56" cy="28" r="7" fill="#E6D6C0"/>
+  <circle cx="80" cy="28" r="7" fill="#94A3B8"/>
+  <text x="115" y="33" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="14" font-weight="700">PROTOTYPE: Manufacturing &amp; Inventory ERP</text>
+  <rect x="650" y="16" width="126" height="24" rx="12" fill="#E8590C"/>
+  <text x="668" y="32" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="11" font-weight="700">SAMPLE SCREEN</text>
+
+  <!-- Sidebar -->
+  <rect x="20" y="76" width="170" height="404" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <rect x="34" y="96" width="142" height="34" rx="8" fill="#0F374D"/>
+  <text x="50" y="117" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="12" font-weight="600">Inventory &amp; GRN</text>
+  <rect x="34" y="142" width="142" height="32" rx="8" fill="#F5EEE4"/>
+  <text x="50" y="162" fill="#14213D" font-family="system-ui, sans-serif" font-size="12">Production Jobs</text>
+  <text x="50" y="198" fill="#475569" font-family="system-ui, sans-serif" font-size="12">CRM &amp; Quotes</text>
+  <text x="50" y="232" fill="#475569" font-family="system-ui, sans-serif" font-size="12">Staff Attendance</text>
+  <text x="50" y="266" fill="#475569" font-family="system-ui, sans-serif" font-size="12">Purchase Orders</text>
+  <text x="50" y="300" fill="#475569" font-family="system-ui, sans-serif" font-size="12">GST Reports</text>
+
+  <!-- KPI Cards -->
+  <rect x="210" y="76" width="180" height="92" rx="12" fill="#E6D6C0"/>
+  <text x="228" y="102" fill="#0F374D" font-family="system-ui, sans-serif" font-size="11" font-weight="700">RAW MATERIAL ITEMS</text>
+  <text x="228" y="138" fill="#14213D" font-family="system-ui, sans-serif" font-size="26" font-weight="800">342 SKUs</text>
+  <text x="228" y="156" fill="#E8590C" font-family="system-ui, sans-serif" font-size="11" font-weight="600">6 Low-stock alerts</text>
+
+  <rect x="405" y="76" width="180" height="92" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <text x="423" y="102" fill="#475569" font-family="system-ui, sans-serif" font-size="11" font-weight="700">ACTIVE JOB CARDS</text>
+  <text x="423" y="138" fill="#0F374D" font-family="system-ui, sans-serif" font-size="26" font-weight="800">18 Open</text>
+  <text x="423" y="156" fill="#15803D" font-family="system-ui, sans-serif" font-size="11" font-weight="600">On schedule today</text>
+
+  <rect x="600" y="76" width="180" height="92" rx="12" fill="#0F374D"/>
+  <text x="618" y="102" fill="#E6D6C0" font-family="system-ui, sans-serif" font-size="11" font-weight="700">STAFF PRESENT</text>
+  <text x="618" y="138" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="26" font-weight="800">42 / 45</text>
+  <text x="618" y="156" fill="#FF8A4C" font-family="system-ui, sans-serif" font-size="11" font-weight="600">Shift A &amp; B logged</text>
+
+  <!-- Table mockup -->
+  <rect x="210" y="188" width="570" height="292" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <text x="230" y="218" fill="#0F374D" font-family="system-ui, sans-serif" font-size="15" font-weight="700">Live Production &amp; Stock Register (Interactive Draft)</text>
+  <rect x="230" y="236" width="530" height="34" rx="6" fill="#F1F5F9"/>
+  <text x="244" y="257" fill="#0F374D" font-family="system-ui, sans-serif" font-size="11" font-weight="700">JOB ID</text>
+  <text x="330" y="257" fill="#0F374D" font-family="system-ui, sans-serif" font-size="11" font-weight="700">COMPONENT / BOM</text>
+  <text x="530" y="257" fill="#0F374D" font-family="system-ui, sans-serif" font-size="11" font-weight="700">STAGE</text>
+  <text x="660" y="257" fill="#0F374D" font-family="system-ui, sans-serif" font-size="11" font-weight="700">STATUS</text>
+
+  <line x1="230" y1="312" x2="760" y2="312" stroke="#E2E8F0"/>
+  <text x="244" y="296" fill="#14213D" font-family="system-ui, sans-serif" font-size="12" font-weight="600">#JB-1042</text>
+  <text x="330" y="296" fill="#14213D" font-family="system-ui, sans-serif" font-size="12">CNC Bracket Assembly (200 nos)</text>
+  <text x="530" y="296" fill="#475569" font-family="system-ui, sans-serif" font-size="12">Machining</text>
+  <rect x="655" y="280" width="84" height="22" rx="11" fill="#FFF7ED"/>
+  <text x="670" y="295" fill="#E8590C" font-family="system-ui, sans-serif" font-size="11" font-weight="700">In Progress</text>
+
+  <line x1="230" y1="358" x2="760" y2="358" stroke="#E2E8F0"/>
+  <text x="244" y="342" fill="#14213D" font-family="system-ui, sans-serif" font-size="12" font-weight="600">#JB-1043</text>
+  <text x="330" y="342" fill="#14213D" font-family="system-ui, sans-serif" font-size="12">MS Sheet Frame (85 nos)</text>
+  <text x="530" y="342" fill="#475569" font-family="system-ui, sans-serif" font-size="12">Powder Coat</text>
+  <rect x="655" y="326" width="84" height="22" rx="11" fill="#DCFCE7"/>
+  <text x="676" y="341" fill="#15803D" font-family="system-ui, sans-serif" font-size="11" font-weight="700">QC Ready</text>
+
+  <line x1="230" y1="404" x2="760" y2="404" stroke="#E2E8F0"/>
+  <text x="244" y="388" fill="#14213D" font-family="system-ui, sans-serif" font-size="12" font-weight="600">#JB-1044</text>
+  <text x="330" y="388" fill="#14213D" font-family="system-ui, sans-serif" font-size="12">Custom Valve Housing (50 nos)</text>
+  <text x="530" y="388" fill="#475569" font-family="system-ui, sans-serif" font-size="12">Inward Raw</text>
+  <rect x="655" y="372" width="84" height="22" rx="11" fill="#E0F2FE"/>
+  <text x="674" y="387" fill="#0F374D" font-family="system-ui, sans-serif" font-size="11" font-weight="700">Scheduled</text>
+
+  <rect x="230" y="424" width="530" height="38" rx="8" fill="#F5EEE4"/>
+  <text x="246" y="447" fill="#0F374D" font-family="system-ui, sans-serif" font-size="12" font-weight="600">Previewed with client team before development begins • Techbird Labs</text>
+</svg>

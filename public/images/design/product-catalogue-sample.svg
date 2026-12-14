@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" fill="none">
+  <rect width="800" height="520" rx="16" fill="#F8FAFC"/>
+  <rect x="32" y="30" width="736" height="64" rx="12" fill="#0F374D"/>
+  <text x="58" y="68" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="18" font-weight="800">PRODUCT CATALOGUE SAMPLE • INDUSTRIAL &amp; B2B SKUs</text>
+  <rect x="604" y="47" width="140" height="30" rx="15" fill="#E8590C"/>
+  <text x="624" y="66" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="11" font-weight="700">INDEXED PDF</text>
+
+  <!-- 3 SKU Cards -->
+  <rect x="32" y="118" width="230" height="240" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <rect x="50" y="136" width="194" height="106" rx="8" fill="#E6D6C0"/>
+  <circle cx="147" cy="189" r="30" fill="#0F374D"/>
+  <text x="50" y="270" fill="#0F374D" font-family="system-ui, sans-serif" font-size="14" font-weight="700">SKU #TB-101</text>
+  <text x="50" y="292" fill="#475569" font-family="system-ui, sans-serif" font-size="12">Size: 25mm – 100mm</text>
+  <text x="50" y="314" fill="#475569" font-family="system-ui, sans-serif" font-size="12">Grade: SS-304 / Industrial</text>
+  <text x="50" y="338" fill="#E8590C" font-family="system-ui, sans-serif" font-size="12" font-weight="700">MOQ: 50 Units</text>
+
+  <rect x="285" y="118" width="230" height="240" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <rect x="303" y="136" width="194" height="106" rx="8" fill="#E6D6C0"/>
+  <rect x="370" y="160" width="60" height="58" rx="8" fill="#0F374D"/>
+  <text x="303" y="270" fill="#0F374D" font-family="system-ui, sans-serif" font-size="14" font-weight="700">SKU #TB-102</text>
+  <text x="303" y="292" fill="#475569" font-family="system-ui, sans-serif" font-size="12">Size: Standard / Custom</text>
+  <text x="303" y="314" fill="#475569" font-family="system-ui, sans-serif" font-size="12">Finish: Powder Coated</text>
+  <text x="303" y="338" fill="#E8590C" font-family="system-ui, sans-serif" font-size="12" font-weight="700">MOQ: 25 Units</text>
+
+  <rect x="538" y="118" width="230" height="240" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <rect x="556" y="136" width="194" height="106" rx="8" fill="#E6D6C0"/>
+  <polygon points="653,156 688,218 618,218" fill="#0F374D"/>
+  <text x="556" y="270" fill="#0F374D" font-family="system-ui, sans-serif" font-size="14" font-weight="700">SKU #TB-103</text>
+  <text x="556" y="292" fill="#475569" font-family="system-ui, sans-serif" font-size="12">Application: Heavy Duty</text>
+  <text x="556" y="314" fill="#475569" font-family="system-ui, sans-serif" font-size="12">Warranty: 12 Months</text>
+  <text x="556" y="338" fill="#E8590C" font-family="system-ui, sans-serif" font-size="12" font-weight="700">In Stock • Ready</text>
+
+  <rect x="32" y="382" width="736" height="108" rx="12" fill="#0F374D"/>
+  <text x="58" y="422" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="16" font-weight="700">Built for Quick Dealer Ordering &amp; Trade Exhibitions</text>
+  <text x="58" y="450" fill="#E6D6C0" font-family="system-ui, sans-serif" font-size="13">Clean dimension tables, clear codes, and clickable WhatsApp order buttons inside PDFs.</text>
+</svg>

@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <rect width="800" height="500" rx="16" fill="#F8FAFC"/>
+  <rect width="800" height="56" rx="16" fill="#0F374D"/>
+  <rect y="40" width="800" height="16" fill="#0F374D"/>
+  <circle cx="32" cy="28" r="7" fill="#FF8A4C"/>
+  <circle cx="56" cy="28" r="7" fill="#E6D6C0"/>
+  <circle cx="80" cy="28" r="7" fill="#94A3B8"/>
+  <text x="115" y="33" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="14" font-weight="700">PROTOTYPE: Hotel, Lodging &amp; Restaurant + Online Booking</text>
+  <rect x="650" y="16" width="126" height="24" rx="12" fill="#E8590C"/>
+  <text x="668" y="32" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="11" font-weight="700">SAMPLE SCREEN</text>
+
+  <!-- Left: Room Status Board -->
+  <rect x="24" y="76" width="430" height="260" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <text x="44" y="106" fill="#0F374D" font-family="system-ui, sans-serif" font-size="15" font-weight="700">Live Room &amp; Boarding Status</text>
+
+  <rect x="44" y="124" width="120" height="84" rx="10" fill="#DCFCE7" stroke="#86EFAC"/>
+  <text x="58" y="150" fill="#166534" font-family="system-ui, sans-serif" font-size="13" font-weight="800">Room 101</text>
+  <text x="58" y="170" fill="#15803D" font-family="system-ui, sans-serif" font-size="11">Deluxe AC • Vacant</text>
+  <text x="58" y="190" fill="#166534" font-family="system-ui, sans-serif" font-size="11" font-weight="700">₹2,200 / night</text>
+
+  <rect x="178" y="124" width="120" height="84" rx="10" fill="#FFF7ED" stroke="#FDBA74"/>
+  <text x="192" y="150" fill="#9A3412" font-family="system-ui, sans-serif" font-size="13" font-weight="800">Room 102</text>
+  <text x="192" y="170" fill="#C2410C" font-family="system-ui, sans-serif" font-size="11">Occupied • 2 Guests</text>
+  <text x="192" y="190" fill="#9A3412" font-family="system-ui, sans-serif" font-size="11" font-weight="700">+ ₹840 Food KOT</text>
+
+  <rect x="312" y="124" width="120" height="84" rx="10" fill="#E0F2FE" stroke="#7DD3FC"/>
+  <text x="326" y="150" fill="#0F374D" font-family="system-ui, sans-serif" font-size="13" font-weight="800">Room 103</text>
+  <text x="326" y="170" fill="#0369A1" font-family="system-ui, sans-serif" font-size="11">Online Booked</text>
+  <text x="326" y="190" fill="#0F374D" font-family="system-ui, sans-serif" font-size="11" font-weight="700">Check-in 2 PM</text>
+
+  <rect x="44" y="224" width="388" height="92" rx="10" fill="#F5EEE4"/>
+  <text x="62" y="252" fill="#0F374D" font-family="system-ui, sans-serif" font-size="13" font-weight="700">Restaurant &amp; Room Service (KOT) Billing</text>
+  <text x="62" y="274" fill="#14213D" font-family="system-ui, sans-serif" font-size="12">Table 04 (Dine-In) • KOT #412 • ₹1,260</text>
+  <text x="62" y="294" fill="#E8590C" font-family="system-ui, sans-serif" font-size="12" font-weight="700">Room 102 Meal Order posted directly to Checkout Folio</text>
+
+  <!-- Right: Guest Online Booking Website Mockup -->
+  <rect x="472" y="76" width="304" height="400" rx="14" fill="#0F374D"/>
+  <text x="494" y="110" fill="#FF8A4C" font-family="system-ui, sans-serif" font-size="11" font-weight="700">DIRECT BOOKING WEBSITE</text>
+  <text x="494" y="138" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="18" font-weight="800">Book Room / Table Online</text>
+  <text x="494" y="160" fill="#E6D6C0" font-family="system-ui, sans-serif" font-size="11">Zero OTA Commission • Instant Confirmation</text>
+
+  <rect x="494" y="182" width="260" height="42" rx="8" fill="#FFFFFF"/>
+  <text x="510" y="207" fill="#475569" font-family="system-ui, sans-serif" font-size="12">Check-In: 18 Dec • Check-Out: 20 Dec</text>
+
+  <rect x="494" y="236" width="260" height="42" rx="8" fill="#FFFFFF"/>
+  <text x="510" y="261" fill="#475569" font-family="system-ui, sans-serif" font-size="12">Room: Deluxe AC (Stay + Breakfast)</text>
+
+  <rect x="494" y="290" width="260" height="42" rx="8" fill="#FFFFFF"/>
+  <text x="510" y="315" fill="#475569" font-family="system-ui, sans-serif" font-size="12">Guests: 2 Adults • Add Dinner Table</text>
+
+  <rect x="494" y="350" width="260" height="44" rx="10" fill="#E8590C"/>
+  <text x="546" y="377" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="13" font-weight="700">Confirm Online Booking →</text>
+
+  <text x="494" y="424" fill="#E6D6C0" font-family="system-ui, sans-serif" font-size="11">• Sends WhatsApp voucher to guest</text>
+  <text x="494" y="444" fill="#E6D6C0" font-family="system-ui, sans-serif" font-size="11">• Updates Front-Desk Room Board</text>
+
+  <!-- Bottom left summary -->
+  <rect x="24" y="352" width="430" height="124" rx="12" fill="#E6D6C0"/>
+  <text x="44" y="384" fill="#0F374D" font-family="system-ui, sans-serif" font-size="14" font-weight="700">Built for Hotels, Resorts &amp; Lodging + Dining</text>
+  <text x="44" y="410" fill="#14213D" font-family="system-ui, sans-serif" font-size="12">• Combined Room Tariff + Food GST Invoice</text>
+  <text x="44" y="432" fill="#14213D" font-family="system-ui, sans-serif" font-size="12">• Guest ID KYC, Housekeeping &amp; Daily Shift Cash Tally</text>
+  <text x="44" y="454" fill="#14213D" font-family="system-ui, sans-serif" font-size="12">• Your own website for direct online room &amp; table reservations</text>
+</svg>

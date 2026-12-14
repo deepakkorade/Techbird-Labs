@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <rect width="800" height="500" rx="16" fill="#F8FAFC"/>
+  <rect width="800" height="56" rx="16" fill="#0F374D"/>
+  <rect y="40" width="800" height="16" fill="#0F374D"/>
+  <circle cx="32" cy="28" r="7" fill="#FF8A4C"/>
+  <circle cx="56" cy="28" r="7" fill="#E6D6C0"/>
+  <circle cx="80" cy="28" r="7" fill="#94A3B8"/>
+  <text x="115" y="33" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="14" font-weight="700">PROTOTYPE: School &amp; Tuition Fee / Attendance Portal</text>
+  <rect x="650" y="16" width="126" height="24" rx="12" fill="#E8590C"/>
+  <text x="668" y="32" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="11" font-weight="700">SAMPLE SCREEN</text>
+
+  <rect x="24" y="78" width="240" height="122" rx="12" fill="#0F374D"/>
+  <text x="44" y="106" fill="#E6D6C0" font-family="system-ui, sans-serif" font-size="11" font-weight="700">TODAY'S ATTENDANCE</text>
+  <text x="44" y="148" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="30" font-weight="800">94.2%</text>
+  <text x="44" y="176" fill="#FF8A4C" font-family="system-ui, sans-serif" font-size="12" font-weight="600">WhatsApp absence alerts ready</text>
+
+  <rect x="280" y="78" width="240" height="122" rx="12" fill="#E6D6C0"/>
+  <text x="300" y="106" fill="#0F374D" font-family="system-ui, sans-serif" font-size="11" font-weight="700">FEES COLLECTED (MONTH)</text>
+  <text x="300" y="148" fill="#14213D" font-family="system-ui, sans-serif" font-size="30" font-weight="800">₹4,85,000</text>
+  <text x="300" y="176" fill="#0F374D" font-family="system-ui, sans-serif" font-size="12" font-weight="600">Instant PDF receipts issued</text>
+
+  <rect x="536" y="78" width="240" height="122" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <text x="556" y="106" fill="#475569" font-family="system-ui, sans-serif" font-size="11" font-weight="700">PENDING INSTALLMENTS</text>
+  <text x="556" y="148" fill="#E8590C" font-family="system-ui, sans-serif" font-size="30" font-weight="800">24 Students</text>
+  <text x="556" y="176" fill="#475569" font-family="system-ui, sans-serif" font-size="12">1-click reminder batch ready</text>
+
+  <rect x="24" y="220" width="368" height="254" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <text x="44" y="250" fill="#0F374D" font-family="system-ui, sans-serif" font-size="15" font-weight="700">Batch / Class Fee &amp; Exam Tracker</text>
+  <rect x="44" y="272" width="328" height="44" rx="8" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <text x="60" y="299" fill="#14213D" font-family="system-ui, sans-serif" font-size="13" font-weight="600">Std 10th Morning Batch • 48 Students</text>
+  <rect x="44" y="328" width="328" height="44" rx="8" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <text x="60" y="355" fill="#14213D" font-family="system-ui, sans-serif" font-size="13" font-weight="600">Std 12th Science • Unit Test Marks Ready</text>
+  <rect x="44" y="384" width="328" height="44" rx="8" fill="#F5EEE4"/>
+  <text x="60" y="411" fill="#0F374D" font-family="system-ui, sans-serif" font-size="13" font-weight="600">Custom School Report Card Layout (PDF)</text>
+
+  <rect x="410" y="220" width="366" height="254" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <text x="430" y="250" fill="#0F374D" font-family="system-ui, sans-serif" font-size="15" font-weight="700">Sample Fee Receipt Preview</text>
+  <rect x="430" y="270" width="326" height="184" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-dasharray="4 4"/>
+  <text x="450" y="300" fill="#0F374D" font-family="system-ui, sans-serif" font-size="13" font-weight="700">[Your School / Class Name]</text>
+  <text x="450" y="326" fill="#475569" font-family="system-ui, sans-serif" font-size="12">Receipt No: #REC-2026-089 • Date: 14 Dec</text>
+  <text x="450" y="354" fill="#14213D" font-family="system-ui, sans-serif" font-size="12">Installment 2 Paid: ₹12,500 (UPI / Cash)</text>
+  <rect x="450" y="384" width="140" height="34" rx="8" fill="#E8590C"/>
+  <text x="472" y="405" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="12" font-weight="700">Send on WhatsApp</text>
+</svg>
