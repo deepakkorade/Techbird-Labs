@@ -1,9 +1,13 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import { Download, FileText, Loader2, CheckCircle2 } from "lucide-react";
 import { trackFormSubmit } from "@/lib/analytics";
-import { RECAPTCHA_SITE_KEY, RecaptchaBox } from "./RecaptchaBox";
+import {
+  RECAPTCHA_SITE_KEY,
+  RecaptchaBox,
+  type RecaptchaBoxHandle,
+} from "./RecaptchaBox";
 
 export function BrochureGate({ sourcePage = "/" }: { sourcePage?: string }) {
   const [name, setName] = useState("");
@@ -12,8 +16,8 @@ export function BrochureGate({ sourcePage = "/" }: { sourcePage?: string }) {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [downloadUrl, setDownloadUrl] = useState<string | null>(null);
-  const [recaptchaToken, setRecaptchaToken] = useState("");
-  const [recaptchaReset, setRecaptchaReset] = useState(0);
+  const [recaptchaEnabled, setRecaptchaEnabled] = useState(Boolean(RECAPTCHA_SITE_KEY));
+  const recaptchaRef = useRef<RecaptchaBoxHandle | null>(null);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -26,13 +30,18 @@ export function BrochureGate({ sourcePage = "/" }: { sourcePage?: string }) {
       setError("Please enter a valid 10-digit phone or WhatsApp number.");
       return;
     }
-    if (RECAPTCHA_SITE_KEY && !recaptchaToken) {
-      setError("Please complete the reCAPTCHA verification.");
-      return;
-    }
 
     setLoading(true);
     try {
+      const token = recaptchaEnabled
+        ? await (recaptchaRef.current?.execute() ?? Promise.resolve(""))
+        : "";
+      if (recaptchaEnabled && !token) {
+        setError("reCAPTCHA verification did not complete. Please try again.");
+        setLoading(false);
+        return;
+      }
+
       const res = await fetch("/api/brochure", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -41,17 +50,17 @@ export function BrochureGate({ sourcePage = "/" }: { sourcePage?: string }) {
           phone,
           companyFax,
           sourcePage,
-          recaptchaToken,
+          recaptchaToken: token,
         }),
       });
       const data = await res.json();
       if (!res.ok) {
         setError(data.error || "Unable to unlock brochure.");
-        setRecaptchaReset((n) => n + 1);
+        recaptchaRef.current?.reset();
       } else {
         trackFormSubmit("brochure", sourcePage);
         setDownloadUrl(data.downloadUrl || "/api/brochure/pdf");
-        setRecaptchaReset((n) => n + 1);
+        recaptchaRef.current?.reset();
       }
     } catch {
       setError("Network error. Please try again.");
@@ -147,8 +156,8 @@ export function BrochureGate({ sourcePage = "/" }: { sourcePage?: string }) {
               </div>
 
               <RecaptchaBox
-                onTokenChange={setRecaptchaToken}
-                resetSignal={recaptchaReset}
+                ref={recaptchaRef}
+                onReadyChange={setRecaptchaEnabled}
               />
 
               <button
