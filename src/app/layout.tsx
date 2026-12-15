@@ -59,6 +59,10 @@ export const metadata: Metadata = {
     index: true,
     follow: true,
   },
+  icons: {
+    icon: "/images/techbird-labs-logo.png",
+    apple: "/images/techbird-labs-logo.png",
+  },
 };
 
 export default function RootLayout({

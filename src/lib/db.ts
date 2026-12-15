@@ -6,13 +6,33 @@ import type { CreateLeadInput, LeadRecord, LeadStatus } from "./types";
 const LOCAL_DB_PATH = path.join(process.cwd(), "data", "local-db.json");
 let memoryFallback: LeadRecord[] = [];
 
-function getDriver(): "mysql" | "mongodb" | "local" {
-  const driver = (process.env.DB_DRIVER || "").toLowerCase().trim();
-  if (driver === "mysql" || (driver === "" && process.env.MYSQL_HOST && process.env.MYSQL_DATABASE)) {
-    return "mysql";
+function getDriver(): "mysql" | "local" {
+  const isProduction = process.env.NODE_ENV === "production";
+
+  if (isProduction) {
+    const prodDriver = (process.env.DB_DRIVER_PROD || process.env.DB_DRIVER || "")
+      .toLowerCase()
+      .trim();
+    if (prodDriver === "local") return "local";
+    if (
+      prodDriver === "mysql" ||
+      Boolean(
+        process.env.MYSQL_PROD_DATABASE ||
+          process.env.MYSQL_DATABASE ||
+          process.env.MYSQL_HOST
+      )
+    ) {
+      return "mysql";
+    }
+    return "local";
   }
-  if (driver === "mongodb" || (driver === "" && process.env.MONGODB_URI)) {
-    return "mongodb";
+
+  // Local development (NODE_ENV !== "production")
+  const localDriver = (process.env.DB_DRIVER_LOCAL || process.env.DB_DRIVER || "local")
+    .toLowerCase()
+    .trim();
+  if (localDriver === "mysql") {
+    return "mysql";
   }
   return "local";
 }
@@ -45,15 +65,54 @@ async function writeLocalLeads(leads: LeadRecord[]): Promise<void> {
 /* MySQL Adapter                                                              */
 /* -------------------------------------------------------------------------- */
 
+function getMysqlConfig() {
+  const isProduction = process.env.NODE_ENV === "production";
+
+  if (isProduction) {
+    const host = (process.env.MYSQL_PROD_HOST || process.env.MYSQL_HOST || "127.0.0.1").trim();
+    const port = Number(process.env.MYSQL_PROD_PORT || process.env.MYSQL_PORT || 3306);
+    const user = (process.env.MYSQL_PROD_USER || process.env.MYSQL_USER || "root").trim();
+    const password = process.env.MYSQL_PROD_PASSWORD ?? process.env.MYSQL_PASSWORD ?? "";
+    const database = (
+      process.env.MYSQL_PROD_DATABASE ||
+      process.env.MYSQL_DATABASE ||
+      "techbird_labs"
+    ).trim();
+    const isLoopback = host === "127.0.0.1" || host === "localhost";
+    const useSsl = !isLoopback && process.env.MYSQL_SSL === "true";
+
+    return {
+      host,
+      port,
+      user,
+      password,
+      database,
+      ssl: useSsl ? { rejectUnauthorized: false } : undefined,
+    };
+  }
+
+  // Local development (e.g. WAMP / local MySQL)
+  const host = (process.env.MYSQL_LOCAL_HOST || "127.0.0.1").trim();
+  const port = Number(process.env.MYSQL_LOCAL_PORT || 3306);
+  const user = (process.env.MYSQL_LOCAL_USER || "root").trim();
+  const password = process.env.MYSQL_LOCAL_PASSWORD ?? "";
+  const database = (process.env.MYSQL_LOCAL_DATABASE || "techbird_labs").trim();
+
+  return {
+    host,
+    port,
+    user,
+    password,
+    database,
+    ssl: undefined,
+  };
+}
+
 async function getMysqlPool() {
   const mysql = await import("mysql2/promise");
+  const cfg = getMysqlConfig();
   return mysql.createPool({
-    host: process.env.MYSQL_HOST || "localhost",
-    port: Number(process.env.MYSQL_PORT || 3306),
-    user: process.env.MYSQL_USER || "root",
-    password: process.env.MYSQL_PASSWORD || "",
-    database: process.env.MYSQL_DATABASE || "techbird_labs",
-    ssl: process.env.MYSQL_SSL === "true" ? { rejectUnauthorized: false } : undefined,
+    ...cfg,
     waitForConnections: true,
     connectionLimit: 5,
   });
@@ -93,26 +152,6 @@ function mapMysqlRow(row: Record<string, unknown>): LeadRecord {
     createdAt: new Date(String(row.created_at || new Date().toISOString())).toISOString(),
     updatedAt: new Date(String(row.updated_at || new Date().toISOString())).toISOString(),
   };
-}
-
-/* -------------------------------------------------------------------------- */
-/* MongoDB Adapter                                                            */
-/* -------------------------------------------------------------------------- */
-
-async function getMongoCollection() {
-  const { MongoClient } = await import("mongodb");
-  const uri = process.env.MONGODB_URI;
-  if (!uri) throw new Error("MONGODB_URI is not configured");
-  const globalForMongo = globalThis as unknown as {
-    _mongoClientPromise?: Promise<InstanceType<typeof MongoClient>>;
-  };
-  if (!globalForMongo._mongoClientPromise) {
-    const client = new MongoClient(uri);
-    globalForMongo._mongoClientPromise = client.connect();
-  }
-  const client = await globalForMongo._mongoClientPromise;
-  const dbName = process.env.MONGODB_DB || "techbird_labs";
-  return client.db(dbName).collection<LeadRecord>("leads");
 }
 
 /* -------------------------------------------------------------------------- */
@@ -177,12 +216,6 @@ export async function createLead(input: CreateLeadInput): Promise<LeadRecord> {
     return record;
   }
 
-  if (driver === "mongodb") {
-    const col = await getMongoCollection();
-    await col.insertOne(record);
-    return record;
-  }
-
   const leads = await readLocalLeads();
   leads.unshift(record);
   await writeLocalLeads(leads);
@@ -203,17 +236,6 @@ export async function listLeads(filterStatus?: string): Promise<LeadRecord[]> {
       : await pool.execute("SELECT * FROM leads ORDER BY created_at DESC");
     await pool.end();
     return (rows as Record<string, unknown>[]).map(mapMysqlRow);
-  }
-
-  if (driver === "mongodb") {
-    const col = await getMongoCollection();
-    const query =
-      filterStatus && filterStatus !== "All" ? { status: filterStatus as LeadStatus } : {};
-    const docs = await col.find(query).sort({ createdAt: -1 }).toArray();
-    return docs.map((doc) => ({
-      ...doc,
-      _id: undefined,
-    })) as unknown as LeadRecord[];
   }
 
   const leads = await readLocalLeads();
@@ -255,19 +277,6 @@ export async function updateLead(
     await pool.end();
     const list = rows as Record<string, unknown>[];
     return list[0] ? mapMysqlRow(list[0]) : null;
-  }
-
-  if (driver === "mongodb") {
-    const col = await getMongoCollection();
-    const setObj: Partial<LeadRecord> = { updatedAt: now };
-    if (updates.status) setObj.status = updates.status;
-    if (typeof updates.notes === "string") setObj.notes = updates.notes;
-    const res = await col.findOneAndUpdate(
-      { id },
-      { $set: setObj },
-      { returnDocument: "after" }
-    );
-    return res ? ({ ...res, _id: undefined } as unknown as LeadRecord) : null;
   }
 
   const leads = await readLocalLeads();

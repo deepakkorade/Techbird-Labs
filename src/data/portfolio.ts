@@ -42,7 +42,7 @@ export const PORTFOLIO_CASE_STUDIES: CaseStudyPlaceholder[] = [
     solution:
       "Delivered a role-based portal for admissions, 1-click attendance, automated installment fee reminders, instant PDF receipts, and custom report cards.",
     resultPlaceholder: "[Verified Result Placeholder — e.g., Replace with actual fee collection turnaround or admin time saved]",
-    techUsed: ["Next.js", "TypeScript", "MongoDB", "PDF Generation", "WhatsApp Alerts"],
+    techUsed: ["Next.js", "TypeScript", "MySQL", "PDF Generation", "WhatsApp Alerts"],
     previewImage: "/images/prototypes/education-portal.svg",
   },
   {
@@ -144,7 +144,7 @@ export const TEAM_MEMBERS: TeamMemberPlaceholder[] = [
     id: "tm2",
     name: "[Full-Stack Engineering Lead]",
     role: "Web Apps, Databases & Cloud",
-    bio: "Placeholder bio: Architects reliable Next.js, Node.js, MySQL/MongoDB systems and smooth deployment.",
+    bio: "Placeholder bio: Architects reliable Next.js, Node.js, MySQL systems and smooth deployment.",
     initials: "EN",
   },
   {
@@ -186,7 +186,7 @@ export const FAQS: FaqItem[] = [
   {
     category: "Technology & Ownership",
     q: "Do we own our data and is it backed up safely?",
-    a: "Yes, your business data belongs strictly to you. We build on reliable cloud databases (MySQL / MongoDB) with structured backups, SSL encryption, and role-based user access.",
+    a: "Yes, your business data belongs strictly to you. We build on reliable MySQL cloud databases with structured backups, SSL encryption, and role-based user access.",
   },
   {
     category: "Marketing & Design",

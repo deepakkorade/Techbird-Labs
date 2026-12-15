@@ -1,5 +1,6 @@
 import React from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { Mail, MapPin, Phone, Clock, MessageCircle } from "lucide-react";
 import { SITE } from "@/data/site";
 import { INDUSTRIES } from "@/data/industries";
@@ -13,15 +14,19 @@ export function Footer() {
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
           {/* Brand column */}
           <div className="space-y-4">
-            <div className="flex items-center gap-2.5">
-              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-orange-cta text-white font-heading font-bold text-lg">
-                TB
-              </span>
-              <div>
-                <p className="font-heading text-lg font-bold text-white">{SITE.name}</p>
-                <p className="text-xs text-beige">{SITE.location}</p>
-              </div>
-            </div>
+            <Link
+              href="/"
+              className="inline-flex items-center rounded-xl bg-white px-3.5 py-2 shadow-sm"
+              aria-label="Techbird Labs Home"
+            >
+              <Image
+                src="/images/techbird-labs-logo.png"
+                alt="Techbird Labs Logo"
+                width={1024}
+                height={330}
+                className="h-10 w-auto object-contain"
+              />
+            </Link>
             <p className="text-sm font-medium text-beige leading-relaxed">
               &ldquo;{SITE.tagline}&rdquo;
             </p>

@@ -20,8 +20,7 @@
 ```text
 Techbird-Labs/
 ├── database/
-│   ├── schema.sql                  # MySQL 8+ table & index definitions
-│   └── mongodb-setup.md            # MongoDB index & document guide
+│   └── schema.sql                  # MySQL 8+ table & index definitions
 ├── public/
 │   └── images/
 │       ├── design/                 # Sample graphic design SVGs for Lightbox
@@ -47,7 +46,7 @@ Techbird-Labs/
 │   │   ├── how-we-work/page.tsx
 │   │   ├── industries/
 │   │   │   ├── page.tsx
-│   │   │   └── [slug]/page.tsx     # 8 local SEO industry landing pages
+│   │   │   └── [slug]/page.tsx     # 9 local SEO industry landing pages
 │   │   ├── portfolio/page.tsx
 │   │   ├── privacy-policy/page.tsx
 │   │   ├── software-solutions/page.tsx
@@ -119,16 +118,10 @@ Techbird-Labs/
 
 ---
 
-## Database Setup (Production)
+## Database Setup (MySQL)
 
-### Option A: MySQL
-1. Run `database/schema.sql` on your MySQL 8+ server (PlanetScale, AWS RDS, Railway, DigitalOcean, or cPanel/VPS).
-2. Set `DB_DRIVER=mysql` along with `MYSQL_HOST`, `MYSQL_PORT`, `MYSQL_USER`, `MYSQL_PASSWORD`, `MYSQL_DATABASE`, and `MYSQL_SSL=true` (if required).
-
-### Option B: MongoDB
-1. Create a free MongoDB Atlas cluster and copy the connection string.
-2. Follow `database/mongodb-setup.md` to add indexes on the `leads` collection.
-3. Set `DB_DRIVER=mongodb`, `MONGODB_URI`, and `MONGODB_DB=techbird_labs`.
+1. Run `database/schema.sql` on your MySQL 8+ server (WAMP/local MySQL for dev, or PlanetScale, AWS RDS, Railway, Aiven, Hostinger/cPanel VPS for production).
+2. Set `DB_DRIVER=mysql` along with `MYSQL_HOST`, `MYSQL_PORT`, `MYSQL_USER`, `MYSQL_PASSWORD`, `MYSQL_DATABASE`, and `MYSQL_SSL=true` (if required by your cloud MySQL host).
 
 ---
 
@@ -144,14 +137,14 @@ Techbird-Labs/
 
 1. Push this repository to GitHub (`git push origin main`).
 2. Import the repository in **Vercel** (`vercel.com/new`).
-3. Add all environment variables from `.env.example` in **Vercel Project Settings → Environment Variables** (`DB_DRIVER=mysql` or `mongodb`, `ADMIN_PASSWORD`, `ADMIN_SESSION_SECRET`, `NEXT_PUBLIC_SITE_URL=https://techbirdlabs.com`, email/WhatsApp keys).
+3. Add environment variables from `.env.example` in **Vercel Project Settings → Environment Variables** (`NEXT_PUBLIC_SITE_URL`, `DB_DRIVER=local` or `mysql`, `ADMIN_PASSWORD`, `ADMIN_SESSION_SECRET`, plus MySQL/email keys if enabled).
 4. Click **Deploy**, then point your custom domain `techbirdlabs.com` in **Vercel → Domains**.
 
 ---
 
 ## Checklist Before Launch (Adding Real Content)
 
-- [ ] **Brand Logo:** Replace the `"TB"` monogram in `src/components/Navbar.tsx` and `src/components/Footer.tsx` with your official SVG/PNG logo in `public/images/`.
+- [x] **Brand Logo:** Official logo added at `public/images/techbird-labs-logo.png` and integrated into `Navbar`, `Footer`, favicon metadata, and the downloadable Company Profile PDF.
 - [ ] **Team Photos & Names:** Update `TEAM_MEMBERS` in `src/data/portfolio.ts` with real team names, roles, and photos.
 - [ ] **Testimonials:** Replace the 3 placeholder quotes in `TESTIMONIALS` (`src/data/portfolio.ts`) with real client quotes.
 - [ ] **Case Studies:** Update `PORTFOLIO_CASE_STUDIES` (`src/data/portfolio.ts`) with real project details, approved client descriptions, and verified outcomes.

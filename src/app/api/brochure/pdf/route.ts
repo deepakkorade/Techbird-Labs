@@ -1,3 +1,5 @@
+import fs from "fs/promises";
+import path from "path";
 import { NextResponse } from "next/server";
 import { PDFDocument, StandardFonts, rgb } from "pdf-lib";
 import { SITE } from "@/data/site";
@@ -20,16 +22,43 @@ export async function GET() {
     page1.drawRectangle({ x: 0, y: 690, width: 595, height: 152, color: navy });
     page1.drawRectangle({ x: 0, y: 684, width: 595, height: 6, color: orange });
 
-    page1.drawText("TECHBIRD LABS", {
-      x: 46,
-      y: 790,
-      size: 26,
-      font: fontBold,
-      color: white,
-    });
+    let drewLogo = false;
+    try {
+      const logoBytes = await fs.readFile(
+        path.join(process.cwd(), "public", "images", "techbird-labs-logo.png")
+      );
+      const logoImage = await pdfDoc.embedPng(logoBytes);
+      const logoDims = logoImage.scale(0.14);
+      page1.drawRectangle({
+        x: 46,
+        y: 774,
+        width: logoDims.width + 16,
+        height: logoDims.height + 10,
+        color: white,
+      });
+      page1.drawImage(logoImage, {
+        x: 54,
+        y: 779,
+        width: logoDims.width,
+        height: logoDims.height,
+      });
+      drewLogo = true;
+    } catch {
+      drewLogo = false;
+    }
+
+    if (!drewLogo) {
+      page1.drawText("TECHBIRD LABS", {
+        x: 46,
+        y: 790,
+        size: 26,
+        font: fontBold,
+        color: white,
+      });
+    }
     page1.drawText(SITE.tagline, {
       x: 46,
-      y: 760,
+      y: 752,
       size: 13,
       font: fontBold,
       color: beige,

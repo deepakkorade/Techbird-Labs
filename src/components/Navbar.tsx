@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { Menu, X, Phone, Languages, ArrowRight } from "lucide-react";
 import { NAV_LINKS, SITE, TRANSLATIONS } from "@/data/site";
@@ -54,21 +55,18 @@ export function Navbar() {
       >
         <Link
           href="/"
-          className="flex items-center gap-2.5 group"
+          className="flex items-center group"
           onClick={() => setMobileOpen(false)}
+          aria-label="Techbird Labs Home"
         >
-          {/* Brand monogram mark (replace with real SVG/PNG logo in public/images/logo) */}
-          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-navy text-white font-heading font-bold text-lg shadow-sm group-hover:bg-orange-cta transition-colors">
-            TB
-          </span>
-          <span className="flex flex-col leading-tight">
-            <span className="font-heading text-lg font-bold tracking-tight text-navy">
-              {SITE.name}
-            </span>
-            <span className="text-[11px] font-medium text-muted hidden sm:block">
-              Pune &amp; PCMC • IT &amp; Growth Partner
-            </span>
-          </span>
+          <Image
+            src="/images/techbird-labs-logo.png"
+            alt="Techbird Labs — Software, Websites & Digital Marketing"
+            width={1024}
+            height={330}
+            priority
+            className="h-9 sm:h-11 w-auto object-contain"
+          />
         </Link>
 
         {/* Desktop links */}

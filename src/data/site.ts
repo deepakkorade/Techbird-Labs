@@ -3,6 +3,11 @@
  * Exact business details provided by the client.
  */
 
+const isProduction = process.env.NODE_ENV === "production";
+const resolvedSiteUrl = isProduction
+  ? process.env.NEXT_PUBLIC_SITE_URL || "https://techbirdlabs.com"
+  : process.env.NEXT_PUBLIC_LOCAL_URL || "http://localhost:3000";
+
 export const SITE = {
   name: "Techbird Labs",
   tagline: "Your Business. Your Requirements. Our Technology.",
@@ -14,7 +19,7 @@ export const SITE = {
   email: "contact.techbirdlabs@gmail.com",
   emailHref: "mailto:contact.techbirdlabs@gmail.com",
   website: "techbirdlabs.com",
-  url: process.env.NEXT_PUBLIC_SITE_URL || "https://techbirdlabs.com",
+  url: resolvedSiteUrl,
   location: "Pune / PCMC, Maharashtra",
   workingHours: "Mon – Sat: 9:30 AM – 7:00 PM IST",
   responsePromise: "We reply within 2 business hours",
@@ -38,7 +43,7 @@ export const TECH_STACK_BADGES = [
   "TypeScript",
   "Node.js APIs",
   "MySQL & PostgreSQL",
-  "MongoDB",
+  "REST APIs",
   "Tailwind CSS",
   "Cloud & Vercel",
   "WhatsApp APIs",
