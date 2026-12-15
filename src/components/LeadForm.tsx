@@ -12,6 +12,7 @@ import {
 } from "@/data/site";
 import { trackFormSubmit, trackWhatsAppClick } from "@/lib/analytics";
 import { useLanguage } from "./LanguageContext";
+import { RECAPTCHA_SITE_KEY, RecaptchaBox } from "./RecaptchaBox";
 
 interface LeadFormProps {
   defaultTab?: "quote" | "demo";
@@ -53,6 +54,8 @@ export function LeadForm({
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
   const [submittedType, setSubmittedType] = useState<"quote" | "demo" | null>(null);
+  const [recaptchaToken, setRecaptchaToken] = useState("");
+  const [recaptchaReset, setRecaptchaReset] = useState(0);
 
   useEffect(() => {
     if (prefillBusinessType) setBusinessType(prefillBusinessType);
@@ -78,6 +81,10 @@ export function LeadForm({
       setError("Please enter a valid 10-digit phone or WhatsApp number.");
       return;
     }
+    if (RECAPTCHA_SITE_KEY && !recaptchaToken) {
+      setError("Please complete the reCAPTCHA verification.");
+      return;
+    }
 
     setSubmitting(true);
     try {
@@ -92,6 +99,7 @@ export function LeadForm({
       formData.append("wizardSummary", wizardSummary);
       formData.append("sourcePage", sourcePage);
       formData.append("companyFax", companyFax);
+      formData.append("recaptchaToken", recaptchaToken);
       if (file) {
         formData.append("attachment", file);
       }
@@ -103,9 +111,11 @@ export function LeadForm({
       const data = await res.json();
       if (!res.ok) {
         setError(data.error || "Could not submit form. Please try WhatsApp.");
+        setRecaptchaReset((n) => n + 1);
       } else {
         trackFormSubmit("quote", sourcePage);
         setSubmittedType("quote");
+        setRecaptchaReset((n) => n + 1);
       }
     } catch {
       setError("Network error. Please call or WhatsApp +91-9763626413.");
@@ -130,6 +140,10 @@ export function LeadForm({
       setError("Please select a preferred date for your free demo.");
       return;
     }
+    if (RECAPTCHA_SITE_KEY && !recaptchaToken) {
+      setError("Please complete the reCAPTCHA verification.");
+      return;
+    }
 
     setSubmitting(true);
     try {
@@ -146,14 +160,17 @@ export function LeadForm({
           message,
           sourcePage,
           companyFax,
+          recaptchaToken,
         }),
       });
       const data = await res.json();
       if (!res.ok) {
         setError(data.error || "Could not schedule demo right now.");
+        setRecaptchaReset((n) => n + 1);
       } else {
         trackFormSubmit("demo", sourcePage);
         setSubmittedType("demo");
+        setRecaptchaReset((n) => n + 1);
       }
     } catch {
       setError("Network error. Please call or WhatsApp +91-9763626413.");
@@ -478,6 +495,11 @@ export function LeadForm({
             className="mt-1.5 w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm text-ink focus:border-navy focus:outline-none"
           />
         </div>
+
+        <RecaptchaBox
+          onTokenChange={setRecaptchaToken}
+          resetSignal={recaptchaReset}
+        />
 
         <button
           type="submit"

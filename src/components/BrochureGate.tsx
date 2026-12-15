@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { Download, FileText, Loader2, CheckCircle2 } from "lucide-react";
 import { trackFormSubmit } from "@/lib/analytics";
+import { RECAPTCHA_SITE_KEY, RecaptchaBox } from "./RecaptchaBox";
 
 export function BrochureGate({ sourcePage = "/" }: { sourcePage?: string }) {
   const [name, setName] = useState("");
@@ -11,6 +12,8 @@ export function BrochureGate({ sourcePage = "/" }: { sourcePage?: string }) {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [downloadUrl, setDownloadUrl] = useState<string | null>(null);
+  const [recaptchaToken, setRecaptchaToken] = useState("");
+  const [recaptchaReset, setRecaptchaReset] = useState(0);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -23,20 +26,32 @@ export function BrochureGate({ sourcePage = "/" }: { sourcePage?: string }) {
       setError("Please enter a valid 10-digit phone or WhatsApp number.");
       return;
     }
+    if (RECAPTCHA_SITE_KEY && !recaptchaToken) {
+      setError("Please complete the reCAPTCHA verification.");
+      return;
+    }
 
     setLoading(true);
     try {
       const res = await fetch("/api/brochure", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, phone, companyFax, sourcePage }),
+        body: JSON.stringify({
+          name,
+          phone,
+          companyFax,
+          sourcePage,
+          recaptchaToken,
+        }),
       });
       const data = await res.json();
       if (!res.ok) {
         setError(data.error || "Unable to unlock brochure.");
+        setRecaptchaReset((n) => n + 1);
       } else {
         trackFormSubmit("brochure", sourcePage);
         setDownloadUrl(data.downloadUrl || "/api/brochure/pdf");
+        setRecaptchaReset((n) => n + 1);
       }
     } catch {
       setError("Network error. Please try again.");
@@ -130,6 +145,11 @@ export function BrochureGate({ sourcePage = "/" }: { sourcePage?: string }) {
                   />
                 </div>
               </div>
+
+              <RecaptchaBox
+                onTokenChange={setRecaptchaToken}
+                resetSignal={recaptchaReset}
+              />
 
               <button
                 type="submit"

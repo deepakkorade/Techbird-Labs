@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createLead } from "@/lib/db";
 import { dispatchNewLeadAlerts } from "@/lib/notifications";
+import { verifyRecaptchaToken } from "@/lib/recaptcha";
 
 export async function POST(req: NextRequest) {
   try {
@@ -8,6 +9,12 @@ export async function POST(req: NextRequest) {
     const honeypot = String(body.companyFax || "");
     if (honeypot.trim().length > 0) {
       return NextResponse.json({ ok: true, id: "accepted" }, { status: 200 });
+    }
+
+    const remoteIp = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim();
+    const recaptcha = await verifyRecaptchaToken(String(body.recaptchaToken || ""), remoteIp);
+    if (!recaptcha.ok) {
+      return NextResponse.json({ error: recaptcha.error }, { status: 400 });
     }
 
     const name = String(body.name || "").trim();

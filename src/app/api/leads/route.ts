@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createLead } from "@/lib/db";
 import { dispatchNewLeadAlerts } from "@/lib/notifications";
+import { verifyRecaptchaToken } from "@/lib/recaptcha";
 
 export async function POST(req: NextRequest) {
   try {
@@ -15,12 +16,14 @@ export async function POST(req: NextRequest) {
     let wizardSummary = "";
     let sourcePage = "/contact";
     let honeypot = "";
+    let recaptchaToken = "";
     let attachmentName: string | undefined;
     let attachmentSize: number | undefined;
 
     if (contentType.includes("multipart/form-data")) {
       const formData = await req.formData();
       honeypot = String(formData.get("companyFax") || "");
+      recaptchaToken = String(formData.get("recaptchaToken") || "");
       name = String(formData.get("name") || "");
       phone = String(formData.get("phone") || "");
       email = String(formData.get("email") || "");
@@ -58,6 +61,7 @@ export async function POST(req: NextRequest) {
     } else {
       const body = await req.json();
       honeypot = String(body.companyFax || "");
+      recaptchaToken = String(body.recaptchaToken || "");
       name = String(body.name || "");
       phone = String(body.phone || "");
       email = String(body.email || "");
@@ -72,6 +76,12 @@ export async function POST(req: NextRequest) {
     // Silent honeypot rejection for bots
     if (honeypot.trim().length > 0) {
       return NextResponse.json({ ok: true, id: "accepted" }, { status: 200 });
+    }
+
+    const remoteIp = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim();
+    const recaptcha = await verifyRecaptchaToken(recaptchaToken, remoteIp);
+    if (!recaptcha.ok) {
+      return NextResponse.json({ error: recaptcha.error }, { status: 400 });
     }
 
     if (name.trim().length < 2) {
