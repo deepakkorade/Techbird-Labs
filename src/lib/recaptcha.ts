@@ -1,13 +1,18 @@
 /**
  * Server-side Google reCAPTCHA verification (supports v2 Checkbox & v3).
- * Activates automatically when RECAPTCHA_SECRET_KEY is configured.
+ * Uses RECAPTCHA_LOCAL_SECRET_KEY (if set) in development, otherwise RECAPTCHA_SECRET_KEY.
  */
 
 export async function verifyRecaptchaToken(
   token: string,
   remoteIp?: string | null
 ): Promise<{ ok: boolean; skipped?: boolean; error?: string }> {
-  const secret = process.env.RECAPTCHA_SECRET_KEY?.trim();
+  const isProduction = process.env.NODE_ENV === "production";
+  const secret = (
+    isProduction
+      ? process.env.RECAPTCHA_SECRET_KEY
+      : process.env.RECAPTCHA_LOCAL_SECRET_KEY || process.env.RECAPTCHA_SECRET_KEY
+  )?.trim();
 
   // If secret key is not yet configured in .env, skip gracefully
   if (!secret) {

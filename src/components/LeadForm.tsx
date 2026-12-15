@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import { Calendar, CheckCircle2, FileUp, Loader2, MessageCircle, Send } from "lucide-react";
 import {
   BUDGET_RANGES,
@@ -56,12 +56,6 @@ export function LeadForm({
   const [submittedType, setSubmittedType] = useState<"quote" | "demo" | null>(null);
   const [recaptchaToken, setRecaptchaToken] = useState("");
   const [recaptchaReset, setRecaptchaReset] = useState(0);
-
-  useEffect(() => {
-    if (prefillBusinessType) setBusinessType(prefillBusinessType);
-    if (prefillServices.length > 0) setServices(prefillServices);
-    if (prefillMessage) setMessage(prefillMessage);
-  }, [prefillBusinessType, prefillServices, prefillMessage]);
 
   const toggleService = (option: string) => {
     setServices((prev) =>

@@ -1,7 +1,9 @@
 "use client";
 
-import React, { createContext, useContext, useEffect, useState } from "react";
+import React, { createContext, useContext, useSyncExternalStore } from "react";
 import type { Language } from "@/data/site";
+
+const LANG_EVENT = "techbird-lang-change";
 
 interface LanguageContextValue {
   lang: Language;
@@ -15,24 +17,35 @@ const LanguageContext = createContext<LanguageContextValue>({
   toggleLang: () => {},
 });
 
-export function LanguageProvider({ children }: { children: React.ReactNode }) {
-  const [lang, setLangState] = useState<Language>("en");
+function subscribe(callback: () => void) {
+  window.addEventListener("storage", callback);
+  window.addEventListener(LANG_EVENT, callback);
+  return () => {
+    window.removeEventListener("storage", callback);
+    window.removeEventListener(LANG_EVENT, callback);
+  };
+}
 
-  useEffect(() => {
-    try {
-      const saved = window.localStorage.getItem("techbird_lang");
-      if (saved === "en" || saved === "mr") {
-        setLangState(saved);
-      }
-    } catch {
-      // Ignore storage restrictions
-    }
-  }, []);
+function getLanguageSnapshot(): Language {
+  try {
+    const saved = window.localStorage.getItem("techbird_lang");
+    return saved === "mr" ? "mr" : "en";
+  } catch {
+    return "en";
+  }
+}
+
+export function LanguageProvider({ children }: { children: React.ReactNode }) {
+  const lang = useSyncExternalStore<Language>(
+    subscribe,
+    getLanguageSnapshot,
+    () => "en"
+  );
 
   const setLang = (next: Language) => {
-    setLangState(next);
     try {
       window.localStorage.setItem("techbird_lang", next);
+      window.dispatchEvent(new Event(LANG_EVENT));
     } catch {
       // Ignore storage restrictions
     }

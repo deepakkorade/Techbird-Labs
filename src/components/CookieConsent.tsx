@@ -1,30 +1,44 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useSyncExternalStore } from "react";
 import Link from "next/link";
 
-export function CookieConsent() {
-  const [visible, setVisible] = useState(false);
+const COOKIE_EVENT = "techbird-cookie-consent-change";
 
-  useEffect(() => {
-    try {
-      const choice = window.localStorage.getItem("techbird_cookie_consent");
-      if (!choice) setVisible(true);
-    } catch {
-      // Ignore storage error
-    }
-  }, []);
+function subscribe(callback: () => void) {
+  window.addEventListener("storage", callback);
+  window.addEventListener(COOKIE_EVENT, callback);
+  return () => {
+    window.removeEventListener("storage", callback);
+    window.removeEventListener(COOKIE_EVENT, callback);
+  };
+}
+
+function getConsentSnapshot(): boolean {
+  try {
+    return Boolean(window.localStorage.getItem("techbird_cookie_consent"));
+  } catch {
+    return true;
+  }
+}
+
+export function CookieConsent() {
+  const hasConsented = useSyncExternalStore(
+    subscribe,
+    getConsentSnapshot,
+    () => true
+  );
 
   const handleChoice = (choice: "accepted" | "essential") => {
     try {
       window.localStorage.setItem("techbird_cookie_consent", choice);
+      window.dispatchEvent(new Event(COOKIE_EVENT));
     } catch {
-      // Ignore
+      // Ignore storage error
     }
-    setVisible(false);
   };
 
-  if (!visible) return null;
+  if (hasConsented) return null;
 
   return (
     <aside

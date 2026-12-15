@@ -170,6 +170,7 @@ export function ContactView({
           {/* Right: Quote & Free Demo Form */}
           <div className="lg:col-span-7">
             <LeadForm
+              key={`${defaultTab}-${prefillBusinessType}-${prefillServices.join(",")}-${wizardSummary}`}
               defaultTab={defaultTab}
               prefillBusinessType={prefillBusinessType}
               prefillServices={prefillServices}

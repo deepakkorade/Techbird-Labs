@@ -44,10 +44,32 @@ export function AdminDashboardClient({ initialAuthed }: AdminDashboardClientProp
   }, []);
 
   useEffect(() => {
-    if (authed) {
-      fetchLeads(statusFilter);
-    }
-  }, [authed, statusFilter, fetchLeads]);
+    if (!authed) return;
+    let cancelled = false;
+    fetch(`/api/admin/leads?status=${encodeURIComponent(statusFilter)}`)
+      .then(async (res) => {
+        if (cancelled) return;
+        if (res.status === 401) {
+          setAuthed(false);
+          return;
+        }
+        const data = await res.json();
+        if (cancelled) return;
+        setLeads(data.leads || []);
+        setDbDriver(data.dbDriver || "local");
+        const notesMap: Record<string, string> = {};
+        for (const l of data.leads || []) {
+          notesMap[l.id] = l.notes || "";
+        }
+        setEditingNotes(notesMap);
+      })
+      .finally(() => {
+        if (!cancelled) setLoadingLeads(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [authed, statusFilter]);
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
