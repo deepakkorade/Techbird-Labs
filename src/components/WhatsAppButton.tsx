@@ -4,9 +4,11 @@ import React, { useEffect, useState } from "react";
 import { ArrowUp, MessageCircle } from "lucide-react";
 import { SITE } from "@/data/site";
 import { trackWhatsAppClick } from "@/lib/analytics";
+import { useRecaptcha } from "./RecaptchaProvider";
 
 export function WhatsAppButton() {
   const [showTop, setShowTop] = useState(false);
+  const { enabled: recaptchaEnabled } = useRecaptcha();
 
   useEffect(() => {
     const onScroll = () => setShowTop(window.scrollY > 360);
@@ -19,7 +21,11 @@ export function WhatsAppButton() {
   };
 
   return (
-    <div className="fixed bottom-5 right-5 z-50 flex flex-col items-end gap-3">
+    <div
+      className={`fixed right-4 sm:right-5 z-50 flex flex-col items-end gap-3 ${
+        recaptchaEnabled ? "bottom-24" : "bottom-5"
+      }`}
+    >
       {showTop ? (
         <button
           type="button"

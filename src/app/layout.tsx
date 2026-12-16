@@ -3,6 +3,7 @@ import { Inter, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import { SITE } from "@/data/site";
 import { LanguageProvider } from "@/components/LanguageContext";
+import { RecaptchaProvider } from "@/components/RecaptchaProvider";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
@@ -84,13 +85,15 @@ export default function RootLayout({
         <AnalyticsScripts />
 
         <LanguageProvider>
-          <Navbar />
-          <main id="main-content" className="flex-1">
-            {children}
-          </main>
-          <Footer />
-          <WhatsAppButton />
-          <CookieConsent />
+          <RecaptchaProvider>
+            <Navbar />
+            <main id="main-content" className="flex-1">
+              {children}
+            </main>
+            <Footer />
+            <WhatsAppButton />
+            <CookieConsent />
+          </RecaptchaProvider>
         </LanguageProvider>
       </body>
     </html>

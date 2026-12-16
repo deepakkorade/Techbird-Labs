@@ -1,13 +1,9 @@
 "use client";
 
-import React, { useRef, useState } from "react";
+import React, { useState } from "react";
 import { Download, FileText, Loader2, CheckCircle2 } from "lucide-react";
 import { trackFormSubmit } from "@/lib/analytics";
-import {
-  RECAPTCHA_SITE_KEY,
-  RecaptchaBox,
-  type RecaptchaBoxHandle,
-} from "./RecaptchaBox";
+import { useRecaptcha } from "./RecaptchaProvider";
 
 export function BrochureGate({ sourcePage = "/" }: { sourcePage?: string }) {
   const [name, setName] = useState("");
@@ -16,8 +12,11 @@ export function BrochureGate({ sourcePage = "/" }: { sourcePage?: string }) {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [downloadUrl, setDownloadUrl] = useState<string | null>(null);
-  const [recaptchaEnabled, setRecaptchaEnabled] = useState(Boolean(RECAPTCHA_SITE_KEY));
-  const recaptchaRef = useRef<RecaptchaBoxHandle | null>(null);
+  const {
+    enabled: recaptchaEnabled,
+    execute: executeRecaptcha,
+    reset: resetRecaptcha,
+  } = useRecaptcha();
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -33,9 +32,7 @@ export function BrochureGate({ sourcePage = "/" }: { sourcePage?: string }) {
 
     setLoading(true);
     try {
-      const token = recaptchaEnabled
-        ? await (recaptchaRef.current?.execute() ?? Promise.resolve(""))
-        : "";
+      const token = recaptchaEnabled ? await executeRecaptcha() : "";
       if (recaptchaEnabled && !token) {
         setError("reCAPTCHA verification did not complete. Please try again.");
         setLoading(false);
@@ -56,11 +53,11 @@ export function BrochureGate({ sourcePage = "/" }: { sourcePage?: string }) {
       const data = await res.json();
       if (!res.ok) {
         setError(data.error || "Unable to unlock brochure.");
-        recaptchaRef.current?.reset();
+        resetRecaptcha();
       } else {
         trackFormSubmit("brochure", sourcePage);
         setDownloadUrl(data.downloadUrl || "/api/brochure/pdf");
-        recaptchaRef.current?.reset();
+        resetRecaptcha();
       }
     } catch {
       setError("Network error. Please try again.");
@@ -154,11 +151,6 @@ export function BrochureGate({ sourcePage = "/" }: { sourcePage?: string }) {
                   />
                 </div>
               </div>
-
-              <RecaptchaBox
-                ref={recaptchaRef}
-                onReadyChange={setRecaptchaEnabled}
-              />
 
               <button
                 type="submit"

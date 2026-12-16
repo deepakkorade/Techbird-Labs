@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef, useState } from "react";
+import React, { useState } from "react";
 import { Calendar, CheckCircle2, FileUp, Loader2, MessageCircle, Send } from "lucide-react";
 import {
   BUDGET_RANGES,
@@ -12,11 +12,7 @@ import {
 } from "@/data/site";
 import { trackFormSubmit, trackWhatsAppClick } from "@/lib/analytics";
 import { useLanguage } from "./LanguageContext";
-import {
-  RECAPTCHA_SITE_KEY,
-  RecaptchaBox,
-  type RecaptchaBoxHandle,
-} from "./RecaptchaBox";
+import { useRecaptcha } from "./RecaptchaProvider";
 
 interface LeadFormProps {
   defaultTab?: "quote" | "demo";
@@ -58,8 +54,11 @@ export function LeadForm({
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
   const [submittedType, setSubmittedType] = useState<"quote" | "demo" | null>(null);
-  const [recaptchaEnabled, setRecaptchaEnabled] = useState(Boolean(RECAPTCHA_SITE_KEY));
-  const recaptchaRef = useRef<RecaptchaBoxHandle | null>(null);
+  const {
+    enabled: recaptchaEnabled,
+    execute: executeRecaptcha,
+    reset: resetRecaptcha,
+  } = useRecaptcha();
 
   const toggleService = (option: string) => {
     setServices((prev) =>
@@ -82,9 +81,7 @@ export function LeadForm({
 
     setSubmitting(true);
     try {
-      const token = recaptchaEnabled
-        ? await (recaptchaRef.current?.execute() ?? Promise.resolve(""))
-        : "";
+      const token = recaptchaEnabled ? await executeRecaptcha() : "";
       if (recaptchaEnabled && !token) {
         setError("reCAPTCHA verification did not complete. Please try again.");
         setSubmitting(false);
@@ -114,11 +111,11 @@ export function LeadForm({
       const data = await res.json();
       if (!res.ok) {
         setError(data.error || "Could not submit form. Please try WhatsApp.");
-        recaptchaRef.current?.reset();
+        resetRecaptcha();
       } else {
         trackFormSubmit("quote", sourcePage);
         setSubmittedType("quote");
-        recaptchaRef.current?.reset();
+        resetRecaptcha();
       }
     } catch {
       setError("Network error. Please call or WhatsApp +91-9763626413.");
@@ -146,9 +143,7 @@ export function LeadForm({
 
     setSubmitting(true);
     try {
-      const token = recaptchaEnabled
-        ? await (recaptchaRef.current?.execute() ?? Promise.resolve(""))
-        : "";
+      const token = recaptchaEnabled ? await executeRecaptcha() : "";
       if (recaptchaEnabled && !token) {
         setError("reCAPTCHA verification did not complete. Please try again.");
         setSubmitting(false);
@@ -174,11 +169,11 @@ export function LeadForm({
       const data = await res.json();
       if (!res.ok) {
         setError(data.error || "Could not schedule demo right now.");
-        recaptchaRef.current?.reset();
+        resetRecaptcha();
       } else {
         trackFormSubmit("demo", sourcePage);
         setSubmittedType("demo");
-        recaptchaRef.current?.reset();
+        resetRecaptcha();
       }
     } catch {
       setError("Network error. Please call or WhatsApp +91-9763626413.");
@@ -503,11 +498,6 @@ export function LeadForm({
             className="mt-1.5 w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm text-ink focus:border-navy focus:outline-none"
           />
         </div>
-
-        <RecaptchaBox
-          ref={recaptchaRef}
-          onReadyChange={setRecaptchaEnabled}
-        />
 
         <button
           type="submit"
