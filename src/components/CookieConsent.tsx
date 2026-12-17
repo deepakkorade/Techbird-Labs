@@ -43,7 +43,7 @@ export function CookieConsent() {
   return (
     <aside
       aria-label="Cookie consent"
-      className="fixed bottom-4 left-4 right-4 z-40 mx-auto max-w-2xl rounded-2xl border border-slate-200 bg-white p-4 shadow-xl sm:left-5 sm:right-auto"
+      className="fixed bottom-16 md:bottom-4 left-4 right-4 z-40 mx-auto max-w-2xl rounded-2xl border border-slate-200 bg-white p-4 shadow-xl sm:left-5 sm:right-auto"
     >
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-xs leading-relaxed text-ink">

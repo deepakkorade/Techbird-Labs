@@ -13,6 +13,7 @@ import {
 import { INDUSTRIES, getIndustryBySlug } from "@/data/industries";
 import { SITE } from "@/data/site";
 import { ServiceJsonLd } from "@/components/JsonLd";
+import { QuickCallbackBox } from "@/components/QuickCallbackBox";
 import { FinalCtaBanner } from "@/components/FinalCtaBanner";
 
 export async function generateStaticParams() {
@@ -221,6 +222,15 @@ export default async function IndustryDetailPage({
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>
+
+          {/* Quick Inline Callback Box for direct SEO visitors */}
+          <QuickCallbackBox
+            title={`Get a Free ${industry.shortLabel} Sample & Call`}
+            subtitle="Enter your name and number—we will show you a sample screen tailored to your workflow."
+            defaultBusinessType={industry.name}
+            defaultService={`${industry.name} Software`}
+            sourcePage={`/industries/${industry.slug}`}
+          />
 
           {/* "Your business not listed? We build custom software" card */}
           <div className="rounded-2xl border border-beige bg-beige-light p-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">

@@ -1,10 +1,17 @@
 "use client";
 
+import { useEffect } from "react";
 import Script from "next/script";
+import { captureUtmParams } from "@/lib/analytics";
 
 export function AnalyticsScripts() {
   const gaId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
   const pixelId = process.env.NEXT_PUBLIC_META_PIXEL_ID;
+  const clarityId = process.env.NEXT_PUBLIC_CLARITY_ID;
+
+  useEffect(() => {
+    captureUtmParams();
+  }, []);
 
   return (
     <>
@@ -39,6 +46,18 @@ export function AnalyticsScripts() {
             'https://connect.facebook.net/en_US/fbevents.js');
             fbq('init', '${pixelId}');
             fbq('track', 'PageView');
+          `}
+        </Script>
+      ) : null}
+
+      {clarityId ? (
+        <Script id="microsoft-clarity-init" strategy="afterInteractive">
+          {`
+            (function(c,l,a,r,i,t,y){
+              c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+              t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+              y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+            })(window, document, "clarity", "script", "${clarityId}");
           `}
         </Script>
       ) : null}

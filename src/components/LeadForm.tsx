@@ -10,7 +10,7 @@ import {
   SITE,
   TRANSLATIONS,
 } from "@/data/site";
-import { trackFormSubmit, trackWhatsAppClick } from "@/lib/analytics";
+import { getSourceWithUtm, trackFormSubmit, trackWhatsAppClick } from "@/lib/analytics";
 import { useLanguage } from "./LanguageContext";
 import { useRecaptcha } from "./RecaptchaProvider";
 
@@ -97,7 +97,7 @@ export function LeadForm({
       formData.append("budgetRange", budgetRange);
       formData.append("message", message);
       formData.append("wizardSummary", wizardSummary);
-      formData.append("sourcePage", sourcePage);
+      formData.append("sourcePage", getSourceWithUtm(sourcePage));
       formData.append("companyFax", companyFax);
       formData.append("recaptchaToken", token);
       if (file) {
@@ -161,7 +161,7 @@ export function LeadForm({
           preferredDate,
           preferredSlot,
           message,
-          sourcePage,
+          sourcePage: getSourceWithUtm(sourcePage),
           companyFax,
           recaptchaToken: token,
         }),

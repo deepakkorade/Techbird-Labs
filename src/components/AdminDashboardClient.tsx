@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useCallback, useEffect, useState } from "react";
-import { Download, Loader2, Lock, LogOut, RefreshCw, Search, Save } from "lucide-react";
+import { Download, Loader2, Lock, LogOut, MessageCircle, RefreshCw, Search, Save } from "lucide-react";
 import { LEAD_STATUSES, type LeadRecord, type LeadStatus } from "@/lib/types";
 
 interface AdminDashboardClientProps {
@@ -17,6 +17,7 @@ export function AdminDashboardClient({ initialAuthed }: AdminDashboardClientProp
   const [leads, setLeads] = useState<LeadRecord[]>([]);
   const [dbDriver, setDbDriver] = useState("local");
   const [statusFilter, setStatusFilter] = useState<string>("All");
+  const [typeFilter, setTypeFilter] = useState<string>("All");
   const [searchQuery, setSearchQuery] = useState("");
   const [loadingLeads, setLoadingLeads] = useState(false);
   const [editingNotes, setEditingNotes] = useState<Record<string, string>>({});
@@ -188,15 +189,32 @@ export function AdminDashboardClient({ initialAuthed }: AdminDashboardClientProp
   }
 
   const filteredLeads = leads.filter((lead) => {
+    if (typeFilter !== "All" && lead.type !== typeFilter) return false;
     if (!searchQuery.trim()) return true;
     const q = searchQuery.toLowerCase();
     return (
       lead.name.toLowerCase().includes(q) ||
       lead.phone.toLowerCase().includes(q) ||
       (lead.businessType || "").toLowerCase().includes(q) ||
-      (lead.email || "").toLowerCase().includes(q)
+      (lead.email || "").toLowerCase().includes(q) ||
+      (lead.sourcePage || "").toLowerCase().includes(q)
     );
   });
+
+  const newCount = leads.filter((l) => l.status === "New").length;
+  const quotedCount = leads.filter((l) => l.status === "Quoted").length;
+  const wonCount = leads.filter((l) => l.status === "Won").length;
+  const demoCount = leads.filter((l) => l.type === "demo").length;
+
+  const buildWhatsAppReplyHref = (lead: LeadRecord) => {
+    const rawDigits = lead.phone.replace(/[^0-9]/g, "");
+    const phoneDigits = rawDigits.length === 10 ? `91${rawDigits}` : rawDigits;
+    const topic = lead.businessType || lead.services?.[0] || "your business requirement";
+    const text = encodeURIComponent(
+      `Hello ${lead.name}, thank you for contacting Techbird Labs (Pune/PCMC) regarding ${topic}. How may we help you with a free sample or call?`
+    );
+    return `https://wa.me/${phoneDigits}?text=${text}`;
+  };
 
   return (
     <section className="bg-slate-50 py-12">
@@ -240,23 +258,58 @@ export function AdminDashboardClient({ initialAuthed }: AdminDashboardClientProp
           </div>
         </div>
 
+        {/* Pipeline KPI Summary */}
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
+          {[
+            { label: "Loaded Leads", value: leads.length, tone: "bg-white text-navy" },
+            { label: "New (Needs Reply)", value: newCount, tone: "bg-orange-50 text-orange-cta border-orange-200" },
+            { label: "Quoted", value: quotedCount, tone: "bg-white text-navy" },
+            { label: "Won", value: wonCount, tone: "bg-emerald-50 text-emerald-800 border-emerald-200" },
+            { label: "Demo Requests", value: demoCount, tone: "bg-beige-light text-navy border-beige" },
+          ].map((stat) => (
+            <div
+              key={stat.label}
+              className={`rounded-2xl border border-slate-200 p-4 shadow-2xs ${stat.tone}`}
+            >
+              <p className="text-[11px] font-bold uppercase tracking-wider opacity-80">
+                {stat.label}
+              </p>
+              <p className="mt-1 font-heading text-2xl font-bold">{stat.value}</p>
+            </div>
+          ))}
+        </div>
+
         {/* Filters */}
         <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-4">
-          <div className="flex flex-wrap gap-2">
-            {["All", ...LEAD_STATUSES].map((st) => (
-              <button
-                key={st}
-                type="button"
-                onClick={() => setStatusFilter(st)}
-                className={`rounded-xl px-3.5 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
-                  statusFilter === st
-                    ? "bg-navy text-white"
-                    : "bg-slate-100 text-ink hover:bg-beige-light"
-                }`}
-              >
-                {st}
-              </button>
-            ))}
+          <div className="flex flex-wrap items-center gap-3">
+            <div className="flex flex-wrap gap-1.5">
+              {["All", ...LEAD_STATUSES].map((st) => (
+                <button
+                  key={st}
+                  type="button"
+                  onClick={() => setStatusFilter(st)}
+                  className={`rounded-xl px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
+                    statusFilter === st
+                      ? "bg-navy text-white"
+                      : "bg-slate-100 text-ink hover:bg-beige-light"
+                  }`}
+                >
+                  {st}
+                </button>
+              ))}
+            </div>
+
+            <select
+              aria-label="Filter by lead type"
+              value={typeFilter}
+              onChange={(e) => setTypeFilter(e.target.value)}
+              className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-navy"
+            >
+              <option value="All">All Types</option>
+              <option value="quote">Quote / Callback</option>
+              <option value="demo">Demo Bookings</option>
+              <option value="brochure">PDF Downloads</option>
+            </select>
           </div>
 
           <div className="relative w-full sm:w-72">
@@ -316,10 +369,20 @@ export function AdminDashboardClient({ initialAuthed }: AdminDashboardClientProp
                     <p className="text-xs text-muted">
                       {lead.email || "No email"} • {lead.businessType || "Business type not specified"}
                       {lead.budgetRange ? ` • Budget: ${lead.budgetRange}` : ""}
+                      {lead.sourcePage ? ` • Source: ${lead.sourcePage}` : ""}
                     </p>
                   </div>
 
-                  <div className="flex items-center gap-2">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <a
+                      href={buildWhatsAppReplyHref(lead)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 rounded-xl bg-[#0B6E5C] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#075E54]"
+                    >
+                      <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span>WhatsApp Reply</span>
+                    </a>
                     <label htmlFor={`status-${lead.id}`} className="text-xs font-semibold text-muted">
                       Status:
                     </label>

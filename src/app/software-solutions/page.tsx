@@ -5,6 +5,7 @@ import { ArrowRight, Building2, CheckCircle2, Globe, GraduationCap, HardHat, Set
 import { SOFTWARE_SECTIONS, type SoftwareDomainSection } from "@/data/services";
 import { SITE } from "@/data/site";
 import { ServiceJsonLd } from "@/components/JsonLd";
+import { CostEstimator } from "@/components/CostEstimator";
 import { FinalCtaBanner } from "@/components/FinalCtaBanner";
 
 export const metadata: Metadata = {
@@ -151,6 +152,13 @@ export default function SoftwareSolutionsPage() {
           </section>
         ))}
       </div>
+
+      {/* Interactive Scope & Budget Estimator */}
+      <section className="bg-slate-50 py-14 sm:py-18 border-t border-slate-200">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <CostEstimator />
+        </div>
+      </section>
 
       <FinalCtaBanner />
     </>

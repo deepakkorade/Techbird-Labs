@@ -22,7 +22,7 @@ export function WhatsAppButton() {
 
   return (
     <div
-      className={`fixed right-4 sm:right-5 z-50 flex flex-col items-end gap-3 ${
+      className={`fixed right-4 sm:right-5 z-50 hidden md:flex flex-col items-end gap-3 ${
         recaptchaEnabled ? "bottom-24" : "bottom-5"
       }`}
     >

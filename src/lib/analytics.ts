@@ -8,6 +8,40 @@ declare global {
   }
 }
 
+const UTM_STORAGE_KEY = "techbird_utm_context";
+
+export function captureUtmParams() {
+  if (typeof window === "undefined") return;
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const source = params.get("utm_source");
+    const medium = params.get("utm_medium");
+    const campaign = params.get("utm_campaign");
+    if (source || medium || campaign) {
+      const tag = [
+        source ? `source=${source}` : null,
+        medium ? `medium=${medium}` : null,
+        campaign ? `campaign=${campaign}` : null,
+      ]
+        .filter(Boolean)
+        .join(", ");
+      window.sessionStorage.setItem(UTM_STORAGE_KEY, tag);
+    }
+  } catch {
+    // Ignore storage restriction
+  }
+}
+
+export function getSourceWithUtm(basePath: string): string {
+  if (typeof window === "undefined") return basePath;
+  try {
+    const utm = window.sessionStorage.getItem(UTM_STORAGE_KEY);
+    return utm ? `${basePath} [${utm}]` : basePath;
+  } catch {
+    return basePath;
+  }
+}
+
 export function trackEvent(
   eventName: string,
   params?: Record<string, string | number | boolean>
@@ -33,6 +67,9 @@ export function trackWhatsAppClick(source: string) {
   trackEvent("whatsapp_click", { source });
 }
 
-export function trackFormSubmit(formType: "quote" | "demo" | "brochure", source: string) {
+export function trackFormSubmit(
+  formType: "quote" | "demo" | "brochure" | "callback",
+  source: string
+) {
   trackEvent("form_submit", { form_type: formType, source });
 }

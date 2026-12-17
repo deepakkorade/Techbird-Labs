@@ -5,6 +5,7 @@ import { ArrowRight, Camera, CheckCircle2, Globe, MapPin, Megaphone, PlayCircle,
 import { DIGITAL_MARKETING_CHANNELS } from "@/data/services";
 import { SITE } from "@/data/site";
 import { ServiceJsonLd } from "@/components/JsonLd";
+import { QuickCallbackBox } from "@/components/QuickCallbackBox";
 import { FinalCtaBanner } from "@/components/FinalCtaBanner";
 
 export const metadata: Metadata = {
@@ -116,6 +117,15 @@ export default function DigitalMarketingPage() {
                 </div>
               </article>
             ))}
+          </div>
+
+          <div className="mt-12">
+            <QuickCallbackBox
+              title="Want More Local Calls from Pune & PCMC?"
+              subtitle="Share your number for a free Google Business Profile & Ads audit."
+              defaultService="Digital Marketing (GBP / Meta / Google Ads)"
+              sourcePage="/digital-marketing"
+            />
           </div>
         </div>
       </section>

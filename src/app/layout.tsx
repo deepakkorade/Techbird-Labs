@@ -7,6 +7,7 @@ import { RecaptchaProvider } from "@/components/RecaptchaProvider";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
+import { MobileActionBar } from "@/components/MobileActionBar";
 import { CookieConsent } from "@/components/CookieConsent";
 import { LocalBusinessJsonLd } from "@/components/JsonLd";
 import { AnalyticsScripts } from "@/components/AnalyticsScripts";
@@ -91,7 +92,9 @@ export default function RootLayout({
               {children}
             </main>
             <Footer />
+            <div className="h-14 md:hidden" aria-hidden="true" />
             <WhatsAppButton />
+            <MobileActionBar />
             <CookieConsent />
           </RecaptchaProvider>
         </LanguageProvider>
